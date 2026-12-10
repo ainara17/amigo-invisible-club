@@ -1,8 +1,5 @@
 import { createBrowserRouter } from "react-router-dom";
-import HomePage from "./pages/HomePage";
-import DrawPage from "./pages/DrawPage";
-import ProductsPage from "./pages/ProductsPage";
-import ResultsPage from "./pages/ResultsPage";
+import {HomePage, DrawPage, ProductsPage, ResultsPage} from "./pages/index.jsx";
 import MainLayout from "./layouts/MainLayout";
 
 
