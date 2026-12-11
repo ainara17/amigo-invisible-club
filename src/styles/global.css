@@ -1,0 +1,52 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600;700;800&family=Nunito+Sans:wght@400;500;600;700&display=swap');
+
+/* ==================== DESIGN TOKENS ==================== */
+
+:root {
+    /* Brand colors */
+    --color-primary: #B52B32;
+    --color-primary-hover: #591C20;
+    --color-secondary: #193D2D;
+    --color-accent: #65722A;
+    --color-complementary: #526D82;
+
+    /* Neutral colors */
+    --color-surface: #DBC09A;
+    --color-background: #F8F3E7;
+    --color-text: #29251F;
+
+    /* Typography */
+    --font-heading: "Fraunces", serif;
+    --font-body: "Nunito Sans", sans-serif;
+
+    /* Font sizes */
+    --font-size-sm: 0.875rem;
+    --font-size-base: 1rem;
+    --font-size-lg: 1.25rem;
+    --font-size-xl: 1.5rem;
+    --font-size-xxl: 2rem;
+
+    /* Spacing */
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 32px;
+    --spacing-xxl: 48px;
+
+    /* Border radius */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 16px;
+    --radius-full: 999px;
+
+    /* Shadows */
+    --shadow-sm: 0 2px 8px rgba(41, 37, 31, 0.08);
+    --shadow-md: 0 4px 16px rgba(41, 37, 31, 0.12);
+
+    /* Layout */
+    --max-width: 1200px;
+
+    /* Transitions */
+    --transition: 0.2s ease;
+}
