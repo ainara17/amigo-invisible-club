@@ -1,12 +1,11 @@
+import Hero from "../../components/Hero/Hero.jsx";
+
+function HomePage() {
 
 
-function HomePage () {
-
-
-    return(
+    return (
         <>
-            <h1>Home</h1>
-        
+            <Hero />
         </>
     )
 }

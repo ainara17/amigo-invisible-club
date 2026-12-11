@@ -1,0 +1,333 @@
+/* ==================== HERO ==================== */
+
+.hero {
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    isolation: isolate;
+    background-color: #292019;
+}
+
+/* ==================== IMAGE LAYERS ==================== */
+
+.background,
+.midground,
+.foreground {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    pointer-events: none;
+}
+
+/* Background: Christmas tree and room */
+
+.background {
+    z-index: 0;
+
+    filter: blur(4px) brightness(0.8) saturate(0.85);
+    transform: scale(1.02);
+}
+
+/* Midground: hands and gift */
+
+.midground {
+    z-index: 3;
+
+    filter: blur(0.5px);
+    transform:  translateY(10rem);
+    
+}
+
+/* Foreground: candle, cup and decorations */
+
+.foreground {
+    z-index: 4;
+
+    filter: blur(2px);
+    transform: scale(1.02);
+}
+
+/* ==================== BACKGROUND OVERLAY ==================== */
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+
+    background: linear-gradient(
+        to bottom,
+        rgba(20, 12, 8, 0.45) 0%,
+        rgba(20, 12, 8, 0.15) 50%,
+        transparent 100%
+    );
+
+    pointer-events: none;
+}
+
+/* ==================== HEADLINE ==================== */
+
+.headline {
+    position: absolute;
+    top: 12%;
+    left: 0;
+
+    width: 100%;
+    padding-inline: 6%;
+
+    z-index: 2;
+
+    color: var(--color-background);
+}
+
+.title {
+    font-family: var(--font-heading);
+    font-size: clamp(3rem, 10vw, 12rem);
+    font-weight: 400;
+
+    line-height: 0.85;
+    letter-spacing: -0.045em;
+    text-transform: uppercase;
+
+    text-shadow: 0 2px 20px rgba(0, 0, 0, 0.15);
+}
+
+.title span {
+    display: block;
+    white-space: nowrap;
+}
+
+/* ==================== EDITORIAL COMPOSITION ==================== */
+
+/* The art of */
+
+.firstLine {
+    font-family: var(--font-script);
+    font-size: clamp(2rem, 3.8vw, 4.5rem);
+    font-weight: 400;
+
+    text-transform: none;
+    letter-spacing: 0;
+    line-height: 0.8;
+
+    text-align: left;
+    padding-left: 32%;
+    margin-bottom: -0.15em;
+
+    position: relative;
+    z-index: 1;
+}
+
+/* Christmas */
+.secondLine {
+    text-align: right;
+    line-height: 0.85;
+}
+
+/* Gifting */
+
+.thirdLine {
+    text-align: left;
+    padding-left: 18%;
+    z-index: 99;
+}
+
+/* ==================== VINTAGE VIGNETTE ==================== */
+
+.vignette {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+
+    mask-image: radial-gradient(
+        ellipse at center,
+        transparent 45%,
+        black 100%
+    );
+
+    background-color: rgba(25, 16, 10, 0.25);
+
+    pointer-events: none;
+}
+
+/* ==================== DECORATIVE FRAME ==================== */
+
+.hero::after {
+    content: "";
+
+    position: absolute;
+    inset: 16px;
+    z-index: 7;
+
+    border: 1px solid rgba(248, 243, 231, 0.35);
+
+    pointer-events: none;
+}
+
+/* ==================== ACTIONS ==================== */
+
+.actions {
+    position: absolute;
+    bottom: 8%;
+    left: 50%;
+
+    transform: translateX(-50%);
+    z-index: 6;
+
+    width: 90%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+
+    color: var(--color-background);
+    text-align: center;
+}
+
+/* ==================== SLOGAN ==================== */
+
+.slogan {
+    font-family: var(--font-body);
+    font-size: clamp(0.9rem, 1.2vw, 1.3rem);
+    font-weight: 400;
+
+    letter-spacing: 0.08em;
+    line-height: 1.5;
+
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+}
+
+/* ==================== CTA ==================== */
+
+.cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 14px 32px;
+
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+
+    color: var(--color-background);
+    background-color: rgba(25, 16, 10, 0.25);
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    border: 1px solid var(--color-background);
+    border-radius: 50px;
+
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease;
+}
+
+.cta:hover {
+    background-color: var(--color-background);
+    color: var(--color-text);
+}
+
+/* ==================== TABLET ==================== */
+
+@media (max-width: 1024px) {
+
+    .headline {
+        top: 18%;
+    }
+
+    .title {
+        font-size: 11vw;
+    }
+
+    .firstLine {
+        font-size: 6vw;
+        padding-left: 8%;
+    }
+
+    .thirdLine {
+        padding-left: 12%;
+    }
+}
+
+/* ==================== MOBILE ==================== */
+
+@media (max-width: 768px) {
+
+    .hero {
+        min-height: 100svh;
+    }
+
+    .headline {
+        top: 20%;
+        padding-inline: 5%;
+        z-index: 6;
+    }
+
+    .title {
+        font-size: 12vw;
+        line-height: 0.95;
+    }
+
+    .firstLine {
+        font-size: clamp(2rem, 8vw, 4rem);
+        padding-left: 5%;
+    }
+
+    .thirdLine {
+        padding-left: 10%;
+    }
+
+    .background {
+        filter: blur(4px) brightness(0.65);
+    }
+
+    .actions {
+        bottom: 8%;
+        gap: 16px;
+    }
+
+    .slogan {
+        font-size: 0.9rem;
+    }
+
+    .hero::after {
+        inset: 8px;
+    }
+}
+
+/* ==================== SMALL MOBILE ==================== */
+
+@media (max-width: 480px) {
+
+    .headline {
+        top: 22%;
+    }
+
+    .title {
+        font-size: 13vw;
+    }
+
+    .firstLine {
+        font-size: 9vw;
+    }
+
+    .slogan {
+        font-size: 0.8rem;
+    }
+
+    .cta {
+        padding: 12px 24px;
+        font-size: 0.85rem;
+    }
+}
