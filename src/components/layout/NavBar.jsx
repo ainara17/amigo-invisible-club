@@ -6,16 +6,11 @@ function NavBar() {
 
     return (
 
-
         <nav>
-            <span>Amigo Invisible Club</span>
+            <NavLink to="/">
+                Amigo Invisible Club
+            </NavLink>
             <ul>
-                <li>
-                    <NavLink to="/" className={({ isActive }) => isActive ? "nav-link selected" : "nav-link"}>
-                        Home
-
-                    </NavLink>
-                </li>
                 <li>
                     <NavLink to="/products" className={({ isActive }) => isActive ? "nav-link selected" : "nav-link"}>
                         Gift ideas
@@ -35,8 +30,6 @@ function NavBar() {
 
                 </li>
             </ul>
-
-
         </nav>
     )
 }
