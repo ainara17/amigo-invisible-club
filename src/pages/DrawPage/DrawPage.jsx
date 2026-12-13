@@ -1,13 +1,129 @@
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { useDraw } from "../../context/DrawContext";
 
-function DrawPage () {
+import ParticipantForm from "../../components/draw/ParticipantsForm/ParticipantsForm";
+import ParticipantsList from "../../components/draw/ParticipantsList/ParticipantsList";
+
+import styles from "./DrawPage.module.css";
+
+function DrawPage() {
+
+    const navigate = useNavigate();
+    const [error, setError] = useState("");
+
+    const {
+        draw,
+        addParticipant,
+        removeParticipant,
+        updateBudget,
+        createDraw
+    } = useDraw();
+
+
+    //============== Handle draw =================//
+
+    const handleDraw = () => {
+
+        setError("");
+
+        try {
+
+            createDraw();
+
+            navigate("/results");
+
+        } catch (error) {
+
+            setError(error.message);
+
+        }
+    };
+
 
     return (
-        <>
-            <h1>Organize a draw</h1>
-        
-        </>
+        <div className={styles.page}>
 
-    )
+            <header className={styles.header}>
+                <p>Let the Christmas magic begin</p>
+                <h1>Organize a draw</h1>
+                <p>Gather your people and plan the perfect gift exchange.</p>
+            </header>
+
+
+            {/*============== Gift budget =================*/}
+
+            <section className={styles.budgetSection}>
+
+                <div>
+                    <h2>Gift budget</h2>
+                    <p>Set a maximum budget for each gift.</p>
+                </div>
+
+                <div className={styles.budgetInput}>
+
+                    <label htmlFor="budget">Maximum budget</label>
+
+                    <input
+                        id="budget"
+                        type="number"
+                        min="0"
+                        step="0.01"
+                        placeholder="25"
+                        value={draw.budget === 0 ? "" : draw.budget}
+                        onChange={(event) => updateBudget(event.target.value)}
+                    />
+
+                </div>
+
+            </section>
+
+
+            {/*============== Participants =================*/}
+
+            <div className={styles.participantsSection}>
+
+                <ParticipantForm
+                    onAdd={addParticipant}
+                    participants={draw.participants}
+                />
+
+                <ParticipantsList
+                    participants={draw.participants}
+                    onRemove={removeParticipant}
+                />
+
+            </div>
+
+
+            {/*============== Start draw =================*/}
+
+            <section className={styles.drawSection}>
+
+                <h2>Ready to make it a secret?</h2>
+
+                <p>
+                    Let the Christmas magic decide who gives to whom.
+                </p>
+
+                {error && (
+                    <p className={styles.error} role="alert">
+                        {error}
+                    </p>
+                )}
+
+                <button
+                    type="button"
+                    className={styles.drawButton}
+                    onClick={handleDraw}
+                >
+                    Start draw
+                </button>
+
+            </section>
+
+        </div>
+    );
 }
 
-export default DrawPage
+export default DrawPage;
