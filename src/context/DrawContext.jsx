@@ -1,15 +1,16 @@
-import {  createContext, useContext } from "react"; 
+import { createContext, useContext } from "react";
 import useLocalStorage from "../hooks/useLocalStorage";
+import generateDraw from "../utils/generateDraw";
 
 const DrawContext = createContext();
 
 const initialDraw = {
-    budget: 0, 
+    budget: 0,
     participants: [],
     assignments: []
 };
 
-export function DrawProvider({children}){
+export function DrawProvider({ children }) {
     const [draw, setDraw] = useLocalStorage(
         "amigoInvisibleDraw",
         initialDraw
@@ -34,7 +35,7 @@ export function DrawProvider({children}){
 
 
     //============== Add new participant =================//
-    const addParticipant = (name, interests = [], customInterests = []) =>{
+    const addParticipant = (name, interests = [], customInterests = []) => {
         const participant = {
             id: crypto.randomUUID(),
             name: name.trim(),
@@ -53,45 +54,67 @@ export function DrawProvider({children}){
     };
 
 
-     //============== Remove participant =================//
-     const removeParticipant = (id) =>{
-        setDraw((prev) =>({
+    //============== Remove participant =================//
+    const removeParticipant = (id) => {
+        setDraw((prev) => ({
             ...prev,
             participants: prev.participants.filter(
                 (participant) => participant.id !== id
-            ), 
+            ),
             assignments: []
 
         }));
 
         setActiveRecipientId(null)
-     };
+    };
 
 
-      //============== Reset current draw =================//
-      const resetDraw = () => {
+    //============== Reset current draw =================//
+    const resetDraw = () => {
         setDraw(initialDraw);
         setActiveRecipientId(null);
-      };
+    };
+
+    //============== Generate draw assignments =================//
+    const createDraw = () => {
+
+        if (!Number.isFinite(draw.budget) || draw.budget <= 0) {
+            throw new Error("Please enter a valid gift budget.");
+        }
+
+        if (draw.participants.length < 2) {
+            throw new Error("At least two participants are required.");
+        }
+
+        const assignments = generateDraw(draw.participants);
+
+        setDraw((prev) => ({
+            ...prev,
+            assignments
+        }));
+
+        setActiveRecipientId(null);
+    };
 
 
-      return (
+    return (
         <DrawContext.Provider
-        value={{
-            draw,
-            updateBudget,
-            addParticipant,
-            removeParticipant,
-            resetDraw,
-            activeRecipientId,
-            setActiveRecipientId
-        }}
+            value={{
+                draw,
+                updateBudget,
+                addParticipant,
+                removeParticipant,
+                createDraw,
+                resetDraw,
+                activeRecipientId,
+                setActiveRecipientId
+            }}
         >
             {children}
         </DrawContext.Provider>
-      );
+    );
 }
 
-export function useDraw(){
+export function useDraw() {
     return useContext(DrawContext);
 }
