@@ -1,0 +1,112 @@
+/*============== Page layout =================*/
+
+.page {
+    max-width: 1000px;
+    min-height: 80vh;
+    margin: 0 auto;
+    padding: 130px 24px 80px;
+    text-align: center;
+}
+
+
+/*============== Header =================*/
+
+.header {
+    margin-bottom: 40px;
+}
+
+.header h1 {
+    font-family: var(--font-heading);
+    color: var(--color-primary);
+    font-size: clamp(3rem, 6vw, 5rem);
+    line-height: 1.1;
+    margin: 15px 0;
+}
+
+.header p:first-child {
+    font-family: var(--font-script);
+    font-size: 2rem;
+    color: var(--color-secondary);
+}
+
+
+/*============== Participant selection =================*/
+
+.selectionSection,
+.revealSection {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    max-width: 450px;
+    margin: 0 auto;
+    padding: 40px;
+
+    background-color: var(--color-background);
+    border: 1px solid var(--color-secondary);
+}
+
+.selectionSection select {
+    width: 100%;
+    padding: 12px 15px;
+
+    font-family: var(--font-body);
+    background-color: transparent;
+    border: 1px solid var(--color-secondary);
+}
+
+.selectionSection button,
+.revealSection button {
+    padding: 14px 25px;
+
+    font-family: var(--font-body);
+    background-color: var(--color-primary);
+    color: var(--color-background);
+
+    border: none;
+    cursor: pointer;
+}
+
+.selectionSection button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/*============== Reset draw =================*/
+
+.resetSection {
+    margin-top: 60px;
+    padding-top: 30px;
+    border-top: 1px solid var(--color-surface);
+}
+
+.resetSection h3 {
+    font-family: var(--font-heading);
+    color: var(--color-secondary);
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+.resetSection p {
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+}
+
+.resetButton {
+    padding: 12px 25px;
+
+    font-family: var(--font-body);
+    color: var(--color-primary);
+    background-color: transparent;
+
+    border: 1px solid var(--color-primary);
+    cursor: pointer;
+
+    transition: background-color 0.2s ease;
+}
+
+.resetButton:hover {
+    background-color: var(--color-primary);
+    color: var(--color-background);
+}
