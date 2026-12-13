@@ -1,5 +1,6 @@
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { useDraw } from "../../context/DrawContext";
-
 
 import ParticipantForm from "../../components/draw/ParticipantsForm/ParticipantsForm";
 import ParticipantsList from "../../components/draw/ParticipantsList/ParticipantsList";
@@ -7,7 +8,38 @@ import ParticipantsList from "../../components/draw/ParticipantsList/Participant
 import styles from "./DrawPage.module.css";
 
 function DrawPage() {
-    const { draw, addParticipant, removeParticipant, updateBudget } = useDraw();
+
+    const navigate = useNavigate();
+    const [error, setError] = useState("");
+
+    const {
+        draw,
+        addParticipant,
+        removeParticipant,
+        updateBudget,
+        createDraw
+    } = useDraw();
+
+
+    //============== Handle draw =================//
+
+    const handleDraw = () => {
+
+        setError("");
+
+        try {
+
+            createDraw();
+
+            navigate("/results");
+
+        } catch (error) {
+
+            setError(error.message);
+
+        }
+    };
+
 
     return (
         <div className={styles.page}>
@@ -18,6 +50,9 @@ function DrawPage() {
                 <p>Gather your people and plan the perfect gift exchange.</p>
             </header>
 
+
+            {/*============== Gift budget =================*/}
+
             <section className={styles.budgetSection}>
 
                 <div>
@@ -26,6 +61,7 @@ function DrawPage() {
                 </div>
 
                 <div className={styles.budgetInput}>
+
                     <label htmlFor="budget">Maximum budget</label>
 
                     <input
@@ -37,9 +73,13 @@ function DrawPage() {
                         value={draw.budget === 0 ? "" : draw.budget}
                         onChange={(event) => updateBudget(event.target.value)}
                     />
+
                 </div>
 
             </section>
+
+
+            {/*============== Participants =================*/}
 
             <div className={styles.participantsSection}>
 
@@ -55,9 +95,35 @@ function DrawPage() {
 
             </div>
 
-        </div>
 
+            {/*============== Start draw =================*/}
+
+            <section className={styles.drawSection}>
+
+                <h2>Ready to make it a secret?</h2>
+
+                <p>
+                    Let the Christmas magic decide who gives to whom.
+                </p>
+
+                {error && (
+                    <p className={styles.error} role="alert">
+                        {error}
+                    </p>
+                )}
+
+                <button
+                    type="button"
+                    className={styles.drawButton}
+                    onClick={handleDraw}
+                >
+                    Start draw
+                </button>
+
+            </section>
+
+        </div>
     );
 }
 
-export default DrawPage
+export default DrawPage;
