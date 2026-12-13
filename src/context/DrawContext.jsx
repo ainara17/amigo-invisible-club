@@ -1,4 +1,4 @@
-import { Children, createContext, useContext } from "react"; 
+import {  createContext, useContext } from "react"; 
 import useLocalStorage from "../hooks/useLocalStorage";
 
 const DrawContext = createContext();
@@ -45,6 +45,7 @@ export function DrawProvider({children}){
         setDraw((prev) => ({
             ...prev,
             participants: [...prev.participants, participant],
+            assignments: []
 
         }));
 
