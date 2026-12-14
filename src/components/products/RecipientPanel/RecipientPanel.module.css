@@ -1,0 +1,139 @@
+/*============== Recipient panel =================*/
+
+.panel {
+    position: sticky;
+    top: 110px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    padding: 25px;
+
+    background-color: var(--color-secondary);
+    color: var(--color-background);
+}
+
+
+/*============== Panel header =================*/
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.closeButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: transparent;
+    color: var(--color-background);
+    border: none;
+
+    cursor: pointer;
+}
+
+.subtitle {
+    font-size: 0.85rem;
+    opacity: 0.8;
+}
+
+.recipientName {
+    font-family: var(--font-script);
+    font-size: 3.5rem;
+    font-weight: 400;
+    line-height: 1.1;
+
+    overflow-wrap: anywhere;
+}
+
+
+/*============== Recipient information =================*/
+
+.section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.section h3 {
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
+    font-weight: 500;
+}
+
+.budget {
+    font-size: 1.8rem;
+}
+
+
+/*============== Interests =================*/
+
+.interests {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    padding: 0;
+    list-style: none;
+}
+
+.interests li {
+    padding: 6px 12px;
+
+    font-size: 0.8rem;
+    background-color: rgba(255, 255, 255, 0.12);
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 20px;
+
+    overflow-wrap: anywhere;
+}
+
+
+/*============== Recommendation button =================*/
+
+.recommendButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 14px;
+
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+
+    background-color: var(--color-background);
+    color: var(--color-secondary);
+
+    border: none;
+    cursor: pointer;
+}
+
+.recommendButton:hover {
+    background-color: var(--color-surface);
+}
+
+.description {
+    font-size: 0.75rem;
+    line-height: 1.5;
+    opacity: 0.8;
+}
+
+
+/*============== Responsive =================*/
+
+@media (max-width: 900px) {
+
+    .panel {
+        position: static;
+    }
+
+}

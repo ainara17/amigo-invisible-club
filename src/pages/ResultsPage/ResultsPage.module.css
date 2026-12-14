@@ -6,6 +6,8 @@
     margin: 0 auto;
     padding: 130px 24px 80px;
     text-align: center;
+    
+ 
 }
 
 
@@ -109,4 +111,20 @@
 .resetButton:hover {
     background-color: var(--color-primary);
     color: var(--color-background);
+}
+
+.emptyButton {    
+
+    width: fit-content;
+    padding: 8px 16px;
+
+    background-color: var(--color-primary);
+    color: var(--color-background);
+
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+.emptyButton:hover {
+    background-color: var(--color-primary-hover);
 }
