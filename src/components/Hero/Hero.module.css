@@ -215,7 +215,7 @@
     }
 
     .firstLine {
-        font-size: 6vw;
+        font-size: 10vw;
         padding-left: 8%;
     }
 
@@ -246,12 +246,20 @@
     }
 
     .firstLine {
-        font-size: clamp(2rem, 8vw, 4rem);
+        font-size: 2rem;
         padding-left: 5%;
     }
 
+    .secondLine{
+        font-size: 4rem;
+         margin-top: 4px;
+
+    }
+
     .thirdLine {
-        padding-left: 10%;
+        margin-top: 1rem;
+       
+        font-size: 4rem;
     }
 
     .background {
