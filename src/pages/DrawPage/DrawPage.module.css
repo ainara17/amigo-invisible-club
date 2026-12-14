@@ -1,139 +1,517 @@
-.page {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 130px 24px 80px;
-}
+/* ==================== PAGE BANNER ==================== */
 
 .header {
+    position: relative;
+    width: 100%;
+    min-height: 380px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 100px var(--spacing-lg) 40px;
+
+    overflow: hidden;
+    isolation: isolate;
+
+    background-color: var(--color-secondary);
+}
+
+
+/* ==================== BANNER IMAGE ==================== */
+
+.bannerImage {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    filter: brightness(0.85) saturate(0.85);
+
+    z-index: 0;
+}
+
+
+/* ==================== BANNER OVERLAY ==================== */
+
+.overlay {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        to bottom,
+        rgba(20, 12, 8, 0.35),
+        rgba(20, 12, 8, 0.2),
+        rgba(20, 12, 8, 0.4)
+    );
+
+    z-index: 1;
+    pointer-events: none;
+}
+
+
+/* ==================== HEADER CONTENT ==================== */
+
+.headerContent {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: var(--spacing-sm);
+
     text-align: center;
-    margin-bottom: 50px;
+    color: var(--color-background);
 }
 
-.header h1 {
-    font-family: var(--font-heading);
-    color: var(--color-primary);
-    font-size: clamp(3rem, 6vw, 5rem);
-    line-height: 1.1;
-    margin: 10px 0 20px;
-}
 
-.header p:first-child {
+/* ==================== HEADER EYEBROW ==================== */
+
+.eyebrow {
     font-family: var(--font-script);
-    font-size: 2rem;
-    color: var(--color-secondary);
+    font-size: clamp(2rem, 3vw, 3.5rem);
+    font-weight: var(--font-weight-regular);
+
+    line-height: 1;
 }
+
+
+/* ==================== HEADER TITLE ==================== */
+
+.headerContent h1 {
+    font-family: var(--font-heading);
+    font-size: clamp(3rem, 6vw, 6rem);
+    font-weight: var(--font-weight-regular);
+
+    text-transform: uppercase;
+    letter-spacing: -0.045em;
+    line-height: 1;
+
+    color: var(--color-background);
+
+    text-shadow: 0 2px 20px rgba(0, 0, 0, 0.2);
+}
+
+
+/* ==================== HEADER DESCRIPTION ==================== */
+
+.description {
+    font-family: var(--font-body);
+    font-size: var(--font-size-sm);
+
+    line-height: 1.6;
+    letter-spacing: 0.03em;
+
+    margin-top: var(--spacing-sm);
+}
+
+
+/* ==================== PAGE CONTAINER ==================== */
+
+.page {
+    max-width: var(--max-width);
+
+    margin-inline: auto;
+
+    padding: var(--spacing-xxl)
+             var(--spacing-lg)
+             var(--spacing-section);
+
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--spacing-xxl);
+}
+
+
+/* ==================== GIFT BUDGET ==================== */
 
 .budgetSection {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    gap: 30px;
+    justify-content: space-between;
 
-    padding: 30px;
-    margin-bottom: 30px;
+    padding: var(--spacing-xl) ;
 
-    background-color: var(--color-background);
     border: 1px solid var(--color-secondary);
+   
 }
+
+/* ==================== BUDGET TYPOGRAPHY ==================== */
 
 .budgetSection h2 {
     font-family: var(--font-heading);
+    font-size: clamp(2rem, 3vw, 3rem);
+    font-weight: var(--font-weight-regular);
+
     color: var(--color-secondary);
-    font-size: 2rem;
-    margin-bottom: 8px;
+
+    line-height: 1.1;
+
+    margin-bottom: var(--spacing-sm);
 }
+
+.budgetSection p {
+    font-family: var(--font-body);
+    font-size: var(--font-size-sm);
+
+    color: var(--color-text);
+
+    line-height: 1.6;
+}
+
+
+/* ==================== BUDGET INPUT ==================== */
 
 .budgetInput {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+
+    gap: var(--spacing-sm);
+
+    width: 240px;
 }
 
 .budgetInput label {
-    font-size: 0.85rem;
-    font-weight: 500;
+    font-family: var(--font-body);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+
+    color: var(--color-secondary);
 }
 
 .budgetInput input {
-    width: 180px;
-    padding: 12px 15px;
-    font-family: var(--font-body);
-    font-size: 1rem;
-    color: var(--color-text);
+    width: 100%;
+    min-height: 52px;
+
+    padding: 12px 18px;
+
     background-color: transparent;
+
     border: 1px solid var(--color-secondary);
+    border-radius: var(--radius-sm);
+
+    font-family: var(--font-body);
+    font-size: var(--font-size-lg);
+
+    color: var(--color-secondary);
+
+    transition:
+        border-color var(--transition),
+        background-color var(--transition);
+}
+
+
+/* ==================== BUDGET INPUT STATES ==================== */
+
+.budgetInput input::placeholder {
+    color: var(--color-text);
+    opacity: 0.45;
+}
+
+.budgetInput input:hover {
+    background-color: rgba(219, 192, 154, 0.12);
 }
 
 .budgetInput input:focus {
-    outline: 1px solid var(--color-secondary);
+    outline: 2px solid var(--color-secondary);
+    outline-offset: 3px;
 }
+
+
+/* ==================== PARTICIPANTS ==================== */
 
 .participantsSection {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+
+    grid-template-columns:
+        minmax(0, 1.2fr)
+        minmax(0, 1fr);
+
     align-items: start;
-    gap: 30px;
+
+    gap: var(--spacing-xl);
 }
 
-@media (max-width: 768px) {
+
+/* ==================== START DRAW SECTION ==================== */
+
+.drawSection {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: var(--spacing-md);
+
+    padding: 64px var(--spacing-xl);
+
+    background-color: var(--color-secondary);
+    color: var(--color-background);
+
+    text-align: center;
+
+    overflow: hidden;
+}
+
+
+/* ==================== DECORATIVE FRAME ==================== */
+
+.drawSection::before {
+    content: "";
+
+    position: absolute;
+    inset: 12px;
+
+    border: 1px solid rgba(219, 192, 154, 0.45);
+
+    pointer-events: none;
+}
+
+
+/* ==================== DRAW TYPOGRAPHY ==================== */
+
+.drawSection h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 4vw, 4rem);
+    font-weight: var(--font-weight-regular);
+
+    color: var(--color-background);
+
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+}
+
+.drawSection p {
+    font-family: var(--font-body);
+    font-size: var(--font-size-sm);
+
+    max-width: 500px;
+
+    line-height: 1.6;
+
+    color: var(--color-background);
+}
+
+
+/* ==================== DRAW BUTTON ==================== */
+
+.drawButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 200px;
+
+    padding: 14px 32px;
+
+    margin-top: var(--spacing-md);
+
+    background-color: var(--color-primary-hover);
+    color: var(--color-background);
+
+    border: 1px solid var(--color-surface);
+    border-radius: var(--radius-full);
+
+    font-family: var(--font-body);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+
+    letter-spacing: 0.04em;
+
+    cursor: pointer;
+
+    transition:
+        background-color var(--transition),
+        color var(--transition),
+        border-color var(--transition),
+        transform var(--transition);
+}
+
+
+/* ==================== DRAW BUTTON STATES ==================== */
+
+.drawButton:hover {
+    background-color: var(--color-background);
+    color: var(--color-primary-hover);
+
+    border-color: var(--color-background);
+
+    transform: translateY(-2px);
+}
+
+.drawButton:active {
+    transform: translateY(0);
+}
+
+.drawButton:focus-visible {
+    outline: 2px solid var(--color-background);
+    outline-offset: 5px;
+}
+
+
+/* ==================== ERROR MESSAGE ==================== */
+
+.drawSection .error {
+    width: 100%;
+    max-width: 500px;
+
+    padding: var(--spacing-md);
+
+    background-color: var(--color-background);
+    color: var(--color-primary-hover);
+
+    border-left: 3px solid var(--color-primary);
+
+    font-family: var(--font-body);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+
+    text-align: left;
+}
+
+/* ==================== BUDGET INPUT FOCUS ==================== */
+
+.budgetInput input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: inset 0 0 0 1px var(--color-primary);
+}
+
+
+/* ==========================================================
+                           RESPONSIVE
+   ========================================================== */
+
+
+/* ==================== TABLET ==================== */
+
+@media (max-width: 1024px) {
+
+    .header {
+        min-height: 350px;
+    }
+
     .participantsSection {
-        grid-template-columns: 1fr;
+        gap: var(--spacing-lg);
+    }
+
+    .page {
+        gap: var(--spacing-xl);
+    }
+
+}
+
+
+/* ==================== MOBILE ==================== */
+
+@media (max-width: 768px) {
+
+    .header {
+        min-height: 340px;
+
+        padding: 140px var(--spacing-lg) 40px;
+    }
+
+    .headerContent h1 {
+        font-size: clamp(2.5rem, 8vw, 4rem);
+    }
+
+    .eyebrow {
+        font-size: 2rem;
+    }
+
+    .description {
+        max-width: 320px;
+    }
+
+    .page {
+        padding: var(--spacing-xl)
+                 var(--spacing-md)
+                 var(--spacing-xxl);
+
+        gap: var(--spacing-xl);
     }
 
     .budgetSection {
         flex-direction: column;
-        align-items: stretch;
+        align-items: flex-start;
+
+        gap: var(--spacing-lg);
+
+        padding: var(--spacing-lg) 0;
     }
 
-    .budgetInput input {
+    .budgetInput {
         width: 100%;
     }
+
+    .participantsSection {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .drawSection {
+        padding: 48px var(--spacing-lg);
+    }
+
 }
 
 
-/*============== Start draw =================*/
+/* ==================== SMALL MOBILE ==================== */
 
-.drawSection {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 15px;
+@media (max-width: 480px) {
 
-    margin-top: 40px;
-    padding: 40px 24px;
+    .headerContent h1 {
+        font-size: 10vw;
+    }
 
-    text-align: center;
-    background-color: var(--color-secondary);
-    color: var(--color-background);
+    .eyebrow {
+        font-size: 1.8rem;
+    }
+
+    .description {
+        font-size: var(--font-size-xs);
+    }
+
+    .drawSection {
+        padding: 40px var(--spacing-lg);
+    }
+
+    .drawSection::before {
+        inset: 8px;
+    }
+
+    .drawButton {
+        min-width: 0;
+        width: 100%;
+        max-width: 280px;
+    }
+
 }
 
-.drawSection h2 {
-    font-family: var(--font-heading);
-    font-size: clamp(2rem, 4vw, 3rem);
-}
 
-.drawButton {
-    padding: 14px 40px;
-    margin-top: 10px;
+/* ==================== REDUCED MOTION ==================== */
 
-    background-color: var(--color-primary);
-    color: var(--color-background);
+@media (prefers-reduced-motion: reduce) {
 
-    border: none;
-    font-family: var(--font-body);
-    font-size: 1rem;
+    .drawButton,
+    .budgetInput input {
+        transition: none;
+    }
 
-    cursor: pointer;
-    transition: background-color 0.2s ease;
-}
+    .drawButton:hover {
+        transform: none;
+    }
 
-.drawButton:hover {
-    background-color: var(--color-primary-hover);
-}
-
-.error {
-    padding: 12px 20px;
-    background-color: var(--color-background);
-    color: var(--color-primary);
-    font-size: 0.9rem;
 }

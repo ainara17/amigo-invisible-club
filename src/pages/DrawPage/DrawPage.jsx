@@ -54,90 +54,116 @@ function DrawPage() {
     } = useCategories();
 
     return (
-        <div className={styles.page}>
 
+        <>
+            {/*============== Page banner =================*/}
             <header className={styles.header}>
-                <p>Let the Christmas magic begin</p>
-                <h1>Organize a draw</h1>
-                <p>Gather your people and plan the perfect gift exchange.</p>
-            </header>
 
+                <img
+                    src="src/assets/Intercambio de regalos navideños уютos.png"
+                    alt=""
+                    className={styles.bannerImage}
+                />
 
-            {/*============== Gift budget =================*/}
+                <div className={styles.overlay}></div>
 
-            <section className={styles.budgetSection}>
+                <div className={styles.headerContent}>
 
-                <div>
-                    <h2>Gift budget</h2>
-                    <p>Set a maximum budget for each gift.</p>
+                    <p className={styles.eyebrow}>
+                        Let the Christmas magic begin
+                    </p>
+
+                    <h1>Organize a draw</h1>
+
+                    <p className={styles.description}>
+                        Gather your people and plan the perfect gift exchange.
+                    </p>
+
                 </div>
 
-                <div className={styles.budgetInput}>
+            </header>
 
-                    <label htmlFor="budget">Maximum budget ($)</label>
+            <div className={styles.page}>
 
-                    <input
-                        id="budget"
-                        type="number"
-                        min="0"
-                        step="0.01"
-                        placeholder="25"
-                        value={draw.budget === 0 ? "" : draw.budget}
-                        onChange={(event) => updateBudget(event.target.value)}
+
+
+                {/*============== Gift budget =================*/}
+
+                <section className={styles.budgetSection}>
+
+                    <div>
+                        <h2>Gift budget</h2>
+                        <p>Set a maximum budget for each gift.</p>
+                    </div>
+
+                    <div className={styles.budgetInput}>
+
+                        <label htmlFor="budget">Maximum budget ($)</label>
+
+                        <input
+                            id="budget"
+                            type="number"
+                            min="0"
+                            step="0.01"
+                            placeholder="25"
+                            value={draw.budget === 0 ? "" : draw.budget}
+                            onChange={(event) => updateBudget(event.target.value)}
+                        />
+
+                    </div>
+
+                </section>
+
+
+                {/*============== Participants =================*/}
+
+                <div className={styles.participantsSection}>
+
+                    <ParticipantForm
+                        onAdd={addParticipant}
+                        participants={draw.participants}
+                        categories={categories}
+                        categoriesLoading={categoriesLoading}
+                        categoriesError={categoriesError}
+                    />
+
+                    <ParticipantsList
+                        participants={draw.participants}
+                        onRemove={removeParticipant}
                     />
 
                 </div>
 
-            </section>
 
+                {/*============== Start draw =================*/}
 
-            {/*============== Participants =================*/}
+                <section className={styles.drawSection}>
 
-            <div className={styles.participantsSection}>
+                    <h2>Ready to make it a secret?</h2>
 
-                <ParticipantForm
-                    onAdd={addParticipant}
-                    participants={draw.participants}
-                    categories={categories}
-                    categoriesLoading={categoriesLoading}
-                    categoriesError={categoriesError}
-                />
+                    <p>
+                        Let the Christmas magic decide who gives to whom.
+                    </p>
 
-                <ParticipantsList
-                    participants={draw.participants}
-                    onRemove={removeParticipant}
-                />
+                    {error && (
+                        <p className={styles.error} role="alert">
+                            {error}
+                        </p>
+                    )}
+
+                    <button
+                        type="button"
+                        className={styles.drawButton}
+                        onClick={handleDraw}
+                    >
+                        {draw.assignments.length > 0 ? "Repeat draw" : "Start draw"}
+                    </button>
+
+                </section>
 
             </div>
+        </>
 
-
-            {/*============== Start draw =================*/}
-
-            <section className={styles.drawSection}>
-
-                <h2>Ready to make it a secret?</h2>
-
-                <p>
-                    Let the Christmas magic decide who gives to whom.
-                </p>
-
-                {error && (
-                    <p className={styles.error} role="alert">
-                        {error}
-                    </p>
-                )}
-
-                <button
-                    type="button"
-                    className={styles.drawButton}
-                    onClick={handleDraw}
-                >
-                    {draw.assignments.length >0 ? "Repeat draw" : "Start draw"}
-                </button>
-
-            </section>
-
-        </div>
     );
 }
 

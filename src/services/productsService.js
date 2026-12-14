@@ -1,7 +1,7 @@
 const API_URL = "https://dummyjson.com/products";
 
 export async function getProducts() {
-    const response = await fetch(API_URL + "?limit=0");
+    const response = await fetch(API_URL + "?limit=100");
 
     if(!response.ok){
         throw new Error("Unable to load products");

@@ -23,7 +23,7 @@
     font-weight: 400;
     line-height: 1;
 
-    color: var(--color-primary);
+    color: var(--color-primary-hover);
 }
 
 .sectionTitle {
@@ -34,7 +34,7 @@
     letter-spacing: -0.04em;
     text-transform: uppercase;
 
-    color: var(--color-primary);
+    color: var(--color-primary-hover);
 
 }
 

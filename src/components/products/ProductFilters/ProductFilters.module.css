@@ -1,35 +1,38 @@
-/*============== Filters container =================*/
+/* ==================== FILTERS CONTAINER ==================== */
 
 .filters {
     display: flex;
     align-items: flex-end;
     flex-wrap: wrap;
-    gap: 20px;
+    gap: var(--spacing-lg);
 
-    padding: 25px;
-    margin-bottom: 35px;
+    padding: var(--spacing-lg);
+    margin-bottom: var(--spacing-xl);
 
     background-color: var(--color-background);
-    border: 1px solid var(--color-surface);
+    border: 1px solid var(--color-primary-hover);
 }
 
 
-/*============== Filter groups =================*/
+/* ==================== FILTER GROUPS ==================== */
 
 .filterGroup {
     display: flex;
     flex-direction: column;
     flex: 1;
-    gap: 8px;
+    gap: var(--spacing-sm);
 
     min-width: 150px;
 }
 
 .filterGroup label {
-    font-size: 0.85rem;
-    font-weight: 500;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
     color: var(--color-secondary);
 }
+
+
+/* ==================== INPUTS AND SELECTS ==================== */
 
 .filterGroup input,
 .filterGroup select {
@@ -38,23 +41,45 @@
     padding: 10px 12px;
 
     font-family: var(--font-body);
-    font-size: 0.85rem;
+    font-size: var(--font-size-sm);
     color: var(--color-text);
 
     background-color: transparent;
     border: 1px solid var(--color-secondary);
+    border-radius: var(--radius-sm);
+
+    transition:
+        border-color var(--transition),
+        box-shadow var(--transition);
 }
 
 
-/*============== Search input =================*/
+/* ==================== INPUT FOCUS ==================== */
+
+.filterGroup input:focus,
+.filterGroup select:focus {
+    outline: none;
+
+    border-color: var(--color-primary);
+    box-shadow: inset 0 0 0 1px var(--color-primary);
+}
+
+
+/* ==================== SEARCH INPUT ==================== */
 
 .searchInput {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--spacing-sm);
 
     padding-left: 12px;
+
     border: 1px solid var(--color-secondary);
+    border-radius: var(--radius-sm);
+
+    transition:
+        border-color var(--transition),
+        box-shadow var(--transition);
 }
 
 .searchInput svg {
@@ -68,23 +93,48 @@
 }
 
 
-/*============== Reset button =================*/
+/* ==================== SEARCH FOCUS ==================== */
+
+.searchInput:focus-within {
+    border-color: var(--color-primary);
+    box-shadow: inset 0 0 0 1px var(--color-primary);
+}
+
+.searchInput:focus-within svg {
+    color: var(--color-primary);
+}
+
+.searchInput input:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+
+/* ==================== RESET BUTTON ==================== */
 
 .resetButton {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
+    gap: var(--spacing-sm);
 
     min-height: 44px;
     padding: 10px 18px;
 
     font-family: var(--font-body);
+    font-size: var(--font-size-sm);
     color: var(--color-primary);
 
     background-color: transparent;
+
     border: 1px solid var(--color-primary);
+    border-radius: var(--radius-full);
+
     cursor: pointer;
+
+    transition:
+        background-color var(--transition),
+        color var(--transition);
 }
 
 .resetButton:hover {
@@ -93,14 +143,19 @@
 }
 
 
-/*============== Responsive =================*/
+/* ==================== RESPONSIVE ==================== */
 
 @media (max-width: 600px) {
 
     .filters {
         flex-direction: column;
         align-items: stretch;
-        padding: 20px;
+
+        padding: var(--spacing-md);
+    }
+
+    .filterGroup {
+        min-width: 0;
     }
 
 }

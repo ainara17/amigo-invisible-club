@@ -11,7 +11,7 @@
 }
 
 .icon {
-    color: var(--color-primary);
+    color: var(--color-primary-hover);
     margin-bottom: 20px;
 }
 
@@ -24,7 +24,7 @@
 .recipientName {
     font-family: var(--font-script);
     font-size: clamp(3rem, 8vw, 6rem);
-    color: var(--color-primary);
+    color: var(--color-primary-hover);
     overflow-wrap: anywhere;
     margin: 15px 0 30px;
 }
@@ -51,7 +51,7 @@
 
 .budget p {
     font-size: 1.8rem;
-    color: var(--color-primary);
+    color: var(--color-primary-hover);
 }
 
 .interestsList {
@@ -93,9 +93,9 @@
 }
 
 .giftsButton {
-    background-color: var(--color-primary);
+    background-color: var(--color-primary-hover);
     color: var(--color-background);
-    border: 1px solid var(--color-primary);
+    border: 1px solid var(--color-primary-hover);
 }
 
 .giftsButton:hover {
