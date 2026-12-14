@@ -29,15 +29,10 @@ function NavBar() {
     }, [location.pathname]);
 
 
-    //============== Navbar background =================//
-
-    const showBackground = !isHome || isScrolled;
-
-
     return (
         <header
             className={
-                showBackground
+                isScrolled
                     ? styles.navbar + " " + styles.scrolled
                     : styles.navbar
             }

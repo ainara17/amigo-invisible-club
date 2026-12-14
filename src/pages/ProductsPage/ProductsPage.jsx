@@ -8,6 +8,7 @@ import ProductCard from "../../components/products/ProductCard/ProductCard";
 import ProductFilters from "../../components/products/ProductFilters/ProductFilters";
 import RecipientPanel from "../../components/products/RecipientPanel/RecipientPanel";
 
+
 import productsBanner from "../../assets/products-banner.png";
 import styles from "./ProductsPage.module.css";
 

@@ -1,4 +1,7 @@
 import Hero from "../../components/Hero/Hero.jsx";
+import stepOne from "../../assets/step-one.png";
+import stepTwo from "../../assets/step-two.png";
+import stepThree from "../../assets/step-three.png";
 import styles from "./HomePage.module.css"
 
 function HomePage() {
@@ -28,7 +31,11 @@ function HomePage() {
                     <li className={styles.step}>
 
 
-                        <img className={styles.stepImage} src="src/assets/Adorno navideño dorado con número uno.png" />
+                        <img
+                            className={styles.stepImage}
+                            src={stepOne}
+                            alt=""
+                        />
 
 
                         <h3 className={styles.stepTitle}>
@@ -46,8 +53,11 @@ function HomePage() {
                     <li className={styles.step}>
 
 
-                        <img className={styles.stepImage} src="src/assets/Bola dorada navideña con número 2.png" />
-
+                        <img
+                            className={styles.stepImage}
+                            src={stepTwo}
+                            alt=""
+                        />
 
 
 
@@ -66,7 +76,11 @@ function HomePage() {
                     <li className={styles.step}>
 
 
-                        <img className={styles.stepImage} src="src/assets/Bola navideña dorada con número 3.png" />
+                        <img
+                            className={styles.stepImage}
+                            src={stepThree}
+                            alt=""
+                        />
 
 
 

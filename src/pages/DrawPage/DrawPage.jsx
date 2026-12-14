@@ -2,7 +2,8 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useDraw } from "../../context/DrawContext";
 
-import ParticipantForm from "../../components/draw/ParticipantsForm/ParticipantsForm";
+import drawBanner from "../../assets/draw-banner.png";
+import ParticipantsForm from "../../components/draw/ParticipantsForm/ParticipantsForm";
 import ParticipantsList from "../../components/draw/ParticipantsList/ParticipantsList";
 import useCategories from "../../hooks/useCategories";
 
@@ -60,7 +61,7 @@ function DrawPage() {
             <header className={styles.header}>
 
                 <img
-                    src="src/assets/Intercambio de regalos navideños уютos.png"
+                    src={drawBanner}
                     alt=""
                     className={styles.bannerImage}
                 />
@@ -119,7 +120,7 @@ function DrawPage() {
 
                 <div className={styles.participantsSection}>
 
-                    <ParticipantForm
+                    <ParticipantsForm
                         onAdd={addParticipant}
                         participants={draw.participants}
                         categories={categories}

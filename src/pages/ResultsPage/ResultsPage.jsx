@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useDraw } from "../../context/DrawContext";
 import GiftReveal from "../../components/draw/GiftReveal/GiftReveal";
+import resultsBanner from "../../assets/results-banner.png";
 
 import styles from "./ResultsPage.module.css";
 
@@ -107,7 +108,7 @@ function ResultsPage() {
             <header className={styles.header}>
 
                 <img
-                    src="src/assets/Regalos navideños junto al árbol luminoso.png"
+                    src={resultsBanner}
                     alt=""
                     className={styles.bannerImage}
                 />
