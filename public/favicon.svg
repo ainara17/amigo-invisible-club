@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+<title>Amigo Invisible Club</title>
+<rect x="20" y="3" width="88" height="122" rx="44" fill="#591C20"/>
+<rect x="25" y="8" width="78" height="112" rx="39" fill="none" stroke="#F8F3E7" stroke-width="1.5"/>
+<g fill="#F8F3E7">
+<path d="M30 63 Q36 62 41 54 L66 24 H68 L69 57 Q69 62 75 62 L75 64 H57 L57 62 Q64 62 63 56 L63 49 H47 L40 59 Q39 62 45 62 L45 64 H30 Z M49 47 H63 L62 31 Z" fill-rule="evenodd"/>
+<path d="M66 43 H84 L84 45 Q78 45 77 50 L68 76 Q66 81 73 81 L72 83 H54 L55 81 Q61 81 62 76 L71 50 Q73 45 66 45 Z"/>
+<path d="M91 82 C105 66 91 61 78 71 C64 81 58 99 68 105 C79 112 90 99 96 88 L94 88 C85 101 76 106 71 101 C64 94 76 76 87 70 C96 65 99 71 91 79 C87 83 83 84 85 79 L84 78 C77 89 87 87 91 82 Z"/>
+</g></svg>

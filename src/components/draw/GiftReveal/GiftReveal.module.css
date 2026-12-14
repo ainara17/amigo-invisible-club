@@ -1,0 +1,114 @@
+/*============== Gift reveal card =================*/
+
+.card {
+    max-width: 550px;
+    margin: 0 auto;
+    padding: 45px 30px;
+
+    background-color: var(--color-background);
+    border: 1px solid var(--color-secondary);
+    text-align: center;
+}
+
+.icon {
+    color: var(--color-primary-hover);
+    margin-bottom: 20px;
+}
+
+.subtitle {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    color: var(--color-secondary);
+}
+
+.recipientName {
+    font-family: var(--font-script);
+    font-size: 3rem;
+    color: var(--color-primary-hover);
+    overflow-wrap: anywhere;
+    margin: 15px 0 30px;
+}
+
+
+/*============== Recipient information =================*/
+
+.information {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+
+    padding: 25px 0;
+    border-top: 1px solid var(--color-surface);
+    border-bottom: 1px solid var(--color-surface);
+}
+
+.information h3 {
+    font-family: var(--font-heading);
+    color: var(--color-secondary);
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+.budget p {
+    font-size: 1.8rem;
+    color: var(--color-primary-hover);
+}
+
+.interestsList {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    padding: 0;
+}
+
+.interestsList li {
+    padding: 6px 15px;
+    background-color: var(--color-surface);
+    color: var(--color-secondary);
+    font-size: 0.85rem;
+    border-radius: 20px;
+}
+
+
+/*============== Actions =================*/
+
+.actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.actions button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 14px 20px;
+    font-family: var(--font-body);
+    cursor: pointer;
+}
+
+.giftsButton {
+    background-color: var(--color-primary-hover);
+    color: var(--color-background);
+    border: 1px solid var(--color-primary-hover);
+}
+
+.giftsButton:hover {
+    background-color: var(--color-primary-hover);
+}
+
+.hideButton {
+    background-color: transparent;
+    color: var(--color-secondary);
+    border: 1px solid var(--color-secondary);
+}
+
+.hideButton:hover {
+    background-color: var(--color-secondary);
+    color: var(--color-background);
+}

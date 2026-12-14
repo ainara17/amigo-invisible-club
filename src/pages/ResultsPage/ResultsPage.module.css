@@ -1,0 +1,404 @@
+/*============== Page banner =================*/
+
+.header {
+    position: relative;
+
+    width: 100%;
+    min-height: 380px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 100px var(--spacing-lg) 40px;
+
+    overflow: hidden;
+    isolation: isolate;
+
+    background-color: var(--color-secondary);
+}
+
+
+/*============== Banner image =================*/
+
+.bannerImage {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    filter: brightness(0.85) saturate(0.85);
+
+    z-index: 0;
+}
+
+
+/*============== Banner overlay =================*/
+
+.overlay {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        to bottom,
+        rgba(20, 12, 8, 0.35),
+        rgba(20, 12, 8, 0.2),
+        rgba(20, 12, 8, 0.4)
+    );
+
+    z-index: 1;
+    pointer-events: none;
+}
+
+
+/*============== Header content =================*/
+
+.headerContent {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: var(--spacing-sm);
+
+    text-align: center;
+    color: var(--color-background);
+}
+
+
+/*============== Header typography =================*/
+
+.eyebrow {
+    font-family: var(--font-script);
+    font-size: 2rem;
+    font-weight: var(--font-weight-regular);
+
+    line-height: 1;
+}
+
+.headerContent h1 {
+    font-family: var(--font-heading);
+    font-size: 3rem;
+    font-weight: var(--font-weight-regular);
+
+    text-transform: uppercase;
+    letter-spacing: -0.045em;
+    line-height: 1;
+
+    color: var(--color-background);
+
+    text-shadow: 0 2px 20px rgba(0, 0, 0, 0.2);
+}
+
+.description {
+    font-family: var(--font-body);
+    font-size: var(--font-size-sm);
+
+    line-height: 1.6;
+    letter-spacing: 0.03em;
+
+    margin-top: var(--spacing-sm);
+}
+
+
+/*============== Page layout =================*/
+
+.page {
+    max-width: 1000px;
+    min-height: 50vh;
+
+    margin: 0 auto;
+
+    padding: var(--spacing-xxl)
+             var(--spacing-lg)
+             var(--spacing-section);
+
+    text-align: center;
+}
+
+
+/*============== Participant selection =================*/
+
+.selectionSection,
+.revealSection {
+    display: flex;
+    flex-direction: column;
+
+    gap: 20px;
+
+    max-width: 450px;
+
+    margin: 0 auto;
+    padding: 40px;
+
+    background-color: var(--color-background);
+
+    border: 1px solid var(--color-secondary);
+}
+
+
+/*============== Participant label =================*/
+
+.selectionSection label {
+    font-family: var(--font-heading);
+    font-size: var(--font-size-xl);
+
+    color: var(--color-secondary);
+}
+
+
+/*============== Participant select =================*/
+
+.selectionSection select {
+    width: 100%;
+    min-height: 44px;
+
+    padding: 12px 15px;
+
+    font-family: var(--font-body);
+    font-size: var(--font-size-sm);
+
+    color: var(--color-text);
+    background-color: transparent;
+
+    border: 1px solid var(--color-secondary);
+    border-radius: var(--radius-sm);
+
+    cursor: pointer;
+
+    transition:
+        border-color var(--transition),
+        box-shadow var(--transition);
+}
+
+
+/*============== Participant select focus =================*/
+
+.selectionSection select:focus {
+    outline: none;
+
+    border-color: var(--color-primary);
+    box-shadow: inset 0 0 0 1px var(--color-primary);
+}
+
+
+/*============== Reveal button =================*/
+
+.selectionSection button,
+.revealSection button {
+    padding: 14px 25px;
+
+    font-family: var(--font-body);
+    font-size: var(--font-size-sm);
+
+    background-color: var(--color-primary);
+    color: var(--color-background);
+
+    border: none;
+    border-radius: var(--radius-full);
+
+    cursor: pointer;
+
+    transition:
+        background-color var(--transition),
+        color var(--transition);
+}
+
+
+/*============== Reveal button states =================*/
+
+.selectionSection button:not(:disabled):hover,
+.revealSection button:not(:disabled):hover {
+    background-color: var(--color-primary-hover);
+}
+
+.selectionSection button:disabled,
+.revealSection button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/*============== Reset draw section =================*/
+
+.resetSection {
+    margin-top: 60px;
+    padding-top: 30px;
+
+    border-top: 1px solid var(--color-surface);
+}
+
+
+/*============== Reset draw typography =================*/
+
+.resetSection h3 {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+
+    color: var(--color-secondary);
+
+    margin-bottom: 10px;
+}
+
+.resetSection p {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+
+    margin-bottom: 20px;
+}
+
+
+/*============== Reset button =================*/
+
+.resetButton {
+    padding: 12px 25px;
+
+    font-family: var(--font-body);
+    font-size: var(--font-size-sm);
+
+    color: var(--color-primary);
+    background-color: transparent;
+
+    border: 1px solid var(--color-primary);
+    border-radius: var(--radius-full);
+
+    cursor: pointer;
+
+    transition:
+        background-color var(--transition),
+        color var(--transition);
+}
+
+
+/*============== Reset button states =================*/
+
+.resetButton:hover {
+    background-color: var(--color-primary);
+    color: var(--color-background);
+}
+
+
+/*============== Empty state button =================*/
+
+.emptyButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: fit-content;
+
+    padding: 12px 25px;
+    margin-top: var(--spacing-lg);
+
+    font-family: var(--font-body);
+    font-size: var(--font-size-sm);
+
+    background-color: var(--color-primary);
+    color: var(--color-background);
+
+    border-radius: var(--radius-full);
+
+    text-decoration: none;
+
+    transition: background-color var(--transition);
+}
+
+.emptyButton:hover {
+    background-color: var(--color-primary-hover);
+}
+
+
+/*============== Tablet =================*/
+
+@media (max-width: 1024px) {
+
+    .header {
+        min-height: 350px;
+    }
+
+}
+
+
+/*============== Mobile =================*/
+
+@media (max-width: 768px) {
+
+    .header {
+        min-height: 340px;
+
+        padding: 140px var(--spacing-lg) 40px;
+    }
+
+    .headerContent h1 {
+        font-size:2.5rem;
+    }
+
+    .eyebrow {
+        font-size: 2rem;
+    }
+
+    .description {
+        max-width: 320px;
+    }
+
+    .page {
+        padding: var(--spacing-xl)
+                 var(--spacing-md)
+                 var(--spacing-xxl);
+    }
+
+    .selectionSection,
+    .revealSection {
+        padding: var(--spacing-lg);
+    }
+
+    .resetSection {
+        margin-top: var(--spacing-xxl);
+    }
+
+}
+
+
+/*============== Small mobile =================*/
+
+@media (max-width: 480px) {
+
+    .headerContent h1 {
+        font-size: 10vw;
+    }
+
+    .eyebrow {
+        font-size: 1.8rem;
+    }
+
+    .description {
+        font-size: var(--font-size-xs);
+    }
+
+    .selectionSection,
+    .revealSection {
+        padding: var(--spacing-lg) var(--spacing-md);
+    }
+
+}
+
+
+/*============== Reduced motion =================*/
+
+@media (prefers-reduced-motion: reduce) {
+
+    .selectionSection select,
+    .selectionSection button,
+    .revealSection button,
+    .resetButton,
+    .emptyButton {
+        transition: none;
+    }
+
+}

@@ -1,0 +1,323 @@
+/* ==================== HERO ==================== */
+
+.hero {
+    --mouse-x: 0;
+    --mouse-y: 0;
+
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+
+    overflow: hidden;
+    isolation: isolate;
+
+    background-color: #292019;
+}
+
+
+/* ==================== IMAGE LAYERS ==================== */
+
+.background,
+.midground,
+.foreground {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    pointer-events: none;
+
+    transition: transform 0.3s ease-out;
+}
+
+
+/* ==================== BACKGROUND ==================== */
+
+/* Christmas tree and room */
+
+.background {
+    z-index: 0;
+
+    filter: blur(4px) brightness(0.8) saturate(0.85);
+
+    transform:
+        translate3d(
+            calc(var(--mouse-x) * 8px),
+            calc(var(--mouse-y) * 8px),
+            0
+        )
+        scale(1.06);
+}
+
+
+/* ==================== MIDGROUND ==================== */
+
+/* Hands and gift */
+
+.midground {
+    z-index: 3;
+
+    filter: blur(0.5px);
+
+    transform:
+        translate3d(
+            calc(var(--mouse-x) * 16px),
+            calc(8rem + var(--mouse-y) * 16px),
+            0
+        );
+}
+
+
+/* ==================== FOREGROUND ==================== */
+
+/* Candle, cup and decorations */
+
+.foreground {
+    z-index: 4;
+
+    filter: blur(2px);
+
+    transform:
+        translate3d(
+            calc(var(--mouse-x) * 32px),
+            calc(var(--mouse-y) * 32px),
+            0
+        )
+        scale(1.06);
+}
+
+
+/* ==================== BACKGROUND OVERLAY ==================== */
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+
+    background: linear-gradient(
+        to bottom,
+        rgba(20, 12, 8, 0.45) 0%,
+        rgba(20, 12, 8, 0.15) 50%,
+        transparent 100%
+    );
+
+    pointer-events: none;
+}
+
+
+/* ==================== HEADLINE ==================== */
+
+.headline {
+    position: absolute;
+    top: 15%;
+    left: 0;
+
+    width: 100%;
+    padding-inline: 6%;
+
+    z-index: 2;
+
+    color: var(--color-surface);
+}
+
+.title {
+    font-family: var(--font-heading);
+    font-size:  9rem;
+    font-weight: 400;
+
+    line-height: 0.85;
+    letter-spacing: -0.045em;
+    text-transform: uppercase;
+
+    text-shadow: 0 2px 20px rgba(0, 0, 0, 0.15);
+}
+
+.title span {
+    display: block;
+    white-space: nowrap;
+}
+
+
+/* ==================== EDITORIAL COMPOSITION ==================== */
+
+/* The art of */
+
+.firstLine {
+    font-family: var(--font-script);
+    font-size: 2.5rem;
+    font-weight: 400;
+
+    text-transform: none;
+    letter-spacing: 0;
+    line-height: 0.8;
+
+    text-align: left;
+    padding-left: 2%;
+    margin-bottom: -0.15em;
+
+    position: relative;
+    z-index: 1;
+}
+
+
+/* Christmas */
+
+.secondLine {
+    text-align: left;
+    line-height: 0.85;
+}
+
+
+/* Gifting */
+
+.thirdLine {
+    text-align: left;
+    padding-left: 51%;
+}
+
+
+/* ==================== ACTIONS ==================== */
+
+.actions {
+    position: absolute;
+    bottom: 8%;
+    left: 50%;
+
+    transform: translateX(-50%);
+    z-index: 6;
+
+    width: 90%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+
+    color: var(--color-background);
+    text-align: center;
+}
+
+
+/* ==================== TABLET ==================== */
+
+@media (max-width: 1024px) {
+
+    .headline {
+        top: 18%;
+    }
+
+    .title {
+        font-size: 11vw;
+    }
+
+    .firstLine {
+        font-size: 10vw;
+        padding-left: 8%;
+    }
+
+    .thirdLine {
+        padding-left: 12%;
+    }
+
+}
+
+
+/* ==================== MOBILE ==================== */
+
+@media (max-width: 768px) {
+
+    .hero {
+        min-height: 100svh;
+    }
+
+    .headline {
+        top: 20%;
+        padding-inline: 5%;
+        z-index: 6;
+    }
+
+    .title {
+        font-size: 12vw;
+        line-height: 0.95;
+    }
+
+    .firstLine {
+        font-size: 2rem;
+        padding-left: 5%;
+    }
+
+    .secondLine{
+        font-size: 4rem;
+         margin-top: 4px;
+
+    }
+
+    .thirdLine {
+        margin-top: 1rem;
+       
+        font-size: 4rem;
+    }
+
+    .background {
+        filter: blur(4px) brightness(0.65);
+    }
+
+    .actions {
+        bottom: 8%;
+        gap: 16px;
+    }
+
+}
+
+
+/* ==================== SMALL MOBILE ==================== */
+
+@media (max-width: 480px) {
+
+    .headline {
+        top: 22%;
+    }
+
+    .title {
+        font-size: 13vw;
+    }
+
+    .firstLine {
+        font-size: 9vw;
+    }
+
+}
+
+
+/* ==================== TOUCH DEVICES ==================== */
+
+@media (pointer: coarse) {
+
+    .hero {
+        --mouse-x: 0 !important;
+        --mouse-y: 0 !important;
+    }
+
+}
+
+
+/* ==================== REDUCED MOTION ==================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .background,
+    .foreground {
+        transform: scale(1.06);
+        transition: none;
+    }
+
+    .midground {
+        transform: translateY(8rem);
+        transition: none;
+    }
+
+}
