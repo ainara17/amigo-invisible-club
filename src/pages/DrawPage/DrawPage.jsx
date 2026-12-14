@@ -4,6 +4,7 @@ import { useDraw } from "../../context/DrawContext";
 
 import ParticipantForm from "../../components/draw/ParticipantsForm/ParticipantsForm";
 import ParticipantsList from "../../components/draw/ParticipantsList/ParticipantsList";
+import useCategories from "../../hooks/useCategories";
 
 import styles from "./DrawPage.module.css";
 
@@ -27,6 +28,12 @@ function DrawPage() {
 
         setError("");
 
+        if (draw.assignments.length > 0) {
+            const confirmed = window.confirm(
+                "A draw already exists. Starting a new draw will replace all current assignments. Do you want to continue?"
+            );
+            if (!confirmed) return;
+        }
         try {
 
             createDraw();
@@ -40,6 +47,11 @@ function DrawPage() {
         }
     };
 
+    const {
+        categories,
+        loading: categoriesLoading,
+        error: categoriesError
+    } = useCategories();
 
     return (
         <div className={styles.page}>
@@ -62,7 +74,7 @@ function DrawPage() {
 
                 <div className={styles.budgetInput}>
 
-                    <label htmlFor="budget">Maximum budget</label>
+                    <label htmlFor="budget">Maximum budget ($)</label>
 
                     <input
                         id="budget"
@@ -86,6 +98,9 @@ function DrawPage() {
                 <ParticipantForm
                     onAdd={addParticipant}
                     participants={draw.participants}
+                    categories={categories}
+                    categoriesLoading={categoriesLoading}
+                    categoriesError={categoriesError}
                 />
 
                 <ParticipantsList
@@ -117,7 +132,7 @@ function DrawPage() {
                     className={styles.drawButton}
                     onClick={handleDraw}
                 >
-                    Start draw
+                    {draw.assignments.length >0 ? "Repeat draw" : "Start draw"}
                 </button>
 
             </section>

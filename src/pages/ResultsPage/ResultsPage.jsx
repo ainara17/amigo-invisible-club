@@ -30,10 +30,12 @@ function ResultsPage() {
 
 
     //============== Change selected participant =================//
-
     const handleParticipantChange = (event) => {
+
         setSelectedParticipantId(event.target.value);
         setIsRevealed(false);
+        setActiveRecipientId(null);
+
     };
 
 
@@ -90,7 +92,7 @@ function ResultsPage() {
 
                 <p>Organize a draw to discover your secret recipient.</p>
 
-                <Link to="/draw">
+                <Link to="/draw" className={styles.emptyButton}>
                     Organize a draw
                 </Link>
 

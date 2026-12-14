@@ -1,7 +1,12 @@
 import { Gift, EyeOff } from "lucide-react";
+import formatInterests from "../../../utils/formatInterests";
+import formatPrice from "../../../utils/formatPrice";
+
 import styles from "./GiftReveal.module.css";
 
 function GiftReveal({ recipient, budget, onHide, onViewGifts }) {
+
+    const interests = formatInterests(recipient);
 
     return (
         <section className={styles.card}>
@@ -22,19 +27,22 @@ function GiftReveal({ recipient, budget, onHide, onViewGifts }) {
             <div className={styles.information}>
 
                 <div className={styles.budget}>
+
                     <h3>Gift budget</h3>
-                    <p>{budget}</p>
+
+                    <p>{formatPrice(budget)}</p>
+
                 </div>
 
                 <div className={styles.interests}>
 
                     <h3>Interests</h3>
 
-                    {recipient.customInterests.length > 0 ? (
+                    {interests.length > 0 ? (
                         <ul className={styles.interestsList}>
 
-                            {recipient.customInterests.map((interest, index) => (
-                                <li key={index}>
+                            {interests.map((interest) => (
+                                <li key={interest}>
                                     {interest}
                                 </li>
                             ))}
