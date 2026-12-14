@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useDraw } from "../../context/DrawContext";
 import GiftReveal from "../../components/draw/GiftReveal/GiftReveal";
+import resultsBanner from "../../assets/results-banner.png";
 
 import styles from "./ResultsPage.module.css";
 
@@ -102,90 +103,112 @@ function ResultsPage() {
 
 
     return (
-        <div className={styles.page}>
+        <>
 
             <header className={styles.header}>
-                <p>A little Christmas secret</p>
-                <h1>Discover your recipient</h1>
-                <p>Find out who you will surprise this Christmas.</p>
-            </header>
 
-
-            {/*============== Participant selection =================*/}
-
-            {!isRevealed && (
-                <section className={styles.selectionSection}>
-
-                    <label htmlFor="participant">
-                        Select your name
-                    </label>
-
-                    <select
-                        id="participant"
-                        value={selectedParticipantId}
-                        onChange={handleParticipantChange}
-                    >
-
-                        <option value="">
-                            Choose your name
-                        </option>
-
-                        {draw.participants.map((participant) => (
-                            <option
-                                key={participant.id}
-                                value={participant.id}
-                            >
-                                {participant.name}
-                            </option>
-                        ))}
-
-                    </select>
-
-                    <button
-                        type="button"
-                        disabled={!recipient}
-                        onClick={handleReveal}
-                    >
-                        Reveal my recipient
-                    </button>
-
-                </section>
-            )}
-
-
-            {/*============== Recipient reveal =================*/}
-
-            {isRevealed && recipient && (
-                <GiftReveal
-                    recipient={recipient}
-                    budget={draw.budget}
-                    onHide={handleHide}
-                    onViewGifts={handleViewGifts}
+                <img
+                    src={resultsBanner}
+                    alt=""
+                    className={styles.bannerImage}
                 />
-            )}
 
-            {/*============== Reset draw =================*/}
+                <div className={styles.overlay}></div>
 
-            {!isRevealed && (
-                <section className={styles.resetSection}>
+                <div className={styles.headerContent}>
 
-                    <h3>Want to start over?</h3>
-
-                    <p>
-                        Reset the current draw to organize a new gift exchange.
+                    <p className={styles.eyebrow}>
+                        A little Christmas secret
                     </p>
 
-                    <button
-                        type="button"
-                        className={styles.resetButton}
-                        onClick={handleReset}
-                    >
-                        Reset draw
-                    </button>
+                    <h1>Discover your recipient</h1>
 
-                </section>
-            )}
-        </div>
+                    <p className={styles.description}>
+                        Find out who you will surprise this Christmas.
+                    </p>
+
+                </div>
+
+            </header>
+            <div className={styles.page}>
+
+
+                {/*============== Participant selection =================*/}
+
+                {!isRevealed && (
+                    <section className={styles.selectionSection}>
+
+                        <label htmlFor="participant">
+                            Select your name
+                        </label>
+
+                        <select
+                            id="participant"
+                            value={selectedParticipantId}
+                            onChange={handleParticipantChange}
+                        >
+
+                            <option value="">
+                                Choose your name
+                            </option>
+
+                            {draw.participants.map((participant) => (
+                                <option
+                                    key={participant.id}
+                                    value={participant.id}
+                                >
+                                    {participant.name}
+                                </option>
+                            ))}
+
+                        </select>
+
+                        <button
+                            type="button"
+                            disabled={!recipient}
+                            onClick={handleReveal}
+                        >
+                            Reveal my recipient
+                        </button>
+
+                    </section>
+                )}
+
+
+                {/*============== Recipient reveal =================*/}
+
+                {isRevealed && recipient && (
+                    <GiftReveal
+                        recipient={recipient}
+                        budget={draw.budget}
+                        onHide={handleHide}
+                        onViewGifts={handleViewGifts}
+                    />
+                )}
+
+                {/*============== Reset draw =================*/}
+
+                {!isRevealed && (
+                    <section className={styles.resetSection}>
+
+                        <h3>Want to start over?</h3>
+
+                        <p>
+                            Reset the current draw to organize a new gift exchange.
+                        </p>
+
+                        <button
+                            type="button"
+                            className={styles.resetButton}
+                            onClick={handleReset}
+                        >
+                            Reset draw
+                        </button>
+
+                    </section>
+                )}
+            </div>
+        </>
     );
 }
 

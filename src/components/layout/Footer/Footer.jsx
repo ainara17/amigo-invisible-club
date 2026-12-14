@@ -20,9 +20,6 @@ function Footer() {
                         </span>
                     </Link>
 
-                    <p className={styles.slogan}>
-                        One draw, one secret, one surprise.
-                    </p>
 
                     <p className={styles.description}>
                         Make Christmas gifting easier, more fun
@@ -77,9 +74,6 @@ function Footer() {
                         to bring people together through gifting.
                     </p>
 
-                    <p className={styles.description}>
-                        Designed and developed by Ainara Uranga.
-                    </p>
 
                 </div>
 

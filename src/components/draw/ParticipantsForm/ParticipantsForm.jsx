@@ -1,7 +1,7 @@
 import { useState } from "react";
 import styles from "./ParticipantsForm.module.css";
 
-function ParticipantForm({
+function ParticipantsForm({
     onAdd,
     participants,
     categories,
@@ -183,4 +183,4 @@ function ParticipantForm({
     );
 }
 
-export default ParticipantForm;
+export default ParticipantsForm;

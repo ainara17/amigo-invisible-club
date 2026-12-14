@@ -5,14 +5,14 @@
     flex-direction: column;
 
     background-color: var(--color-background);
-    border: 1px solid var(--color-surface);
+    border: 1px solid var(--color-primary-hover);
 
     overflow: hidden;
     transition: border-color 0.3s ease;
 }
 
 .card:hover {
-    border-color: var(--color-secondary);
+    border-color: var(--color-surface);
 }
 
 
@@ -40,6 +40,7 @@
 
 .card:hover .image {
     transform: scale(1.05);
+
 }
 
 
@@ -87,7 +88,7 @@
 .price {
     font-size: 1.1rem;
     font-weight: 600;
-    color: var(--color-primary);
+    color: var(--color-primary-hover);
 }
 
 .rating {
@@ -97,8 +98,4 @@
 
     font-size: 0.85rem;
     color: var(--color-secondary);
-}
-
-.rating svg {
-    fill: var(--color-surface);
 }

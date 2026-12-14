@@ -1,4 +1,7 @@
 import Hero from "../../components/Hero/Hero.jsx";
+import stepOne from "../../assets/step-one.png";
+import stepTwo from "../../assets/step-two.png";
+import stepThree from "../../assets/step-three.png";
 import styles from "./HomePage.module.css"
 
 function HomePage() {
@@ -20,10 +23,6 @@ function HomePage() {
                         How it works
                     </h2>
 
-                    <p className={styles.sectionDescription}>
-                        Three simple steps to make Christmas gifting special.
-                    </p>
-
                 </header>
 
                 <ol className={styles.steps}>
@@ -31,11 +30,13 @@ function HomePage() {
                     {/* Step 01 */}
                     <li className={styles.step}>
 
-                        <span className={styles.stepNumber}>
-                            01
-                        </span>
 
-                      
+                        <img
+                            className={styles.stepImage}
+                            src={stepOne}
+                            alt=""
+                        />
+
 
                         <h3 className={styles.stepTitle}>
                             Gather your people
@@ -51,11 +52,14 @@ function HomePage() {
                     {/* Step 02 */}
                     <li className={styles.step}>
 
-                        <span className={styles.stepNumber}>
-                            02
-                        </span>
 
-                        
+                        <img
+                            className={styles.stepImage}
+                            src={stepTwo}
+                            alt=""
+                        />
+
+
 
                         <h3 className={styles.stepTitle}>
                             Make it a secret
@@ -71,11 +75,15 @@ function HomePage() {
                     {/* Step 03 */}
                     <li className={styles.step}>
 
-                        <span className={styles.stepNumber}>
-                            03
-                        </span>
 
-                       
+                        <img
+                            className={styles.stepImage}
+                            src={stepThree}
+                            alt=""
+                        />
+
+
+
                         <h3 className={styles.stepTitle}>
                             Find the perfect gift
                         </h3>

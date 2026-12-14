@@ -1,4 +1,4 @@
-/* ==================== HOW IT WORKS ==================== */
+/*============== How it works =================*/
 
 .howItWorks {
     width: 100%;
@@ -8,104 +8,67 @@
     color: var(--color-text);
 }
 
-/* ==================== SECTION HEADER ==================== */
+
+/*============== Section header =================*/
 
 .sectionHeader {
     max-width: 800px;
-    margin: 0 auto 70px;
+    margin: 0 auto 4px;
 
     text-align: center;
 }
 
 .eyebrow {
     font-family: var(--font-script);
-    font-size: clamp(2rem, 3vw, 3.5rem);
+    font-size: 2.4rem;
     font-weight: 400;
     line-height: 1;
 
-    color: var(--color-primary);
+    color: var(--color-primary-hover);
 }
 
 .sectionTitle {
     font-family: var(--font-heading);
-    font-size: clamp(3rem, 6vw, 6rem);
+    font-size: 3rem;
     font-weight: 400;
     line-height: 1;
     letter-spacing: -0.04em;
     text-transform: uppercase;
 
-    color: var(--color-primary);
-
-    margin-bottom: 20px;
+    color: var(--color-primary-hover);
 }
 
-.sectionDescription {
-    font-family: var(--font-body);
-    font-size: 1rem;
-    line-height: 1.6;
 
-    color: var(--color-secondary);
-}
-
-/* ==================== STEPS ==================== */
+/*============== Steps =================*/
 
 .steps {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: var(--spacing-lg);
 
     max-width: 1400px;
     margin: 0 auto;
     padding: 0;
 
     list-style: none;
-
-    border-top: 1px solid var(--color-primary);
-    border-bottom: 1px solid var(--color-primary);
 }
 
-/* ==================== INDIVIDUAL STEP ==================== */
+
+/*============== Individual step =================*/
 
 .step {
-    position: relative;
-
     display: flex;
     flex-direction: column;
     align-items: center;
 
-    padding: 40px 30px;
+    padding: 40px 20px;
 
     text-align: center;
 }
 
-/* Vertical separators */
 
-.step:not(:last-child)::after {
-    content: "";
-
-    position: absolute;
-    top: 10%;
-    right: 0;
-
-    width: 1px;
-    height: 80%;
-
-    background-color: var(--color-secondary);
-    opacity: 0.3;
-}
-
-/* ==================== STEP NUMBER ==================== */
-
-.stepNumber {
-    font-family: var(--font-heading);
-    font-size: clamp(3rem, 5vw, 5rem);
-    font-weight: 400;
-    font-style: italic;
-    line-height: 1;
-
-    color: var(--color-primary);
-}
-
-/* ==================== ILLUSTRATIONS ==================== */
+/*============== Illustrations =================*/
 
 .stepImage {
     display: block;
@@ -119,11 +82,12 @@
     margin: 20px 0 30px;
 }
 
-/* ==================== STEP CONTENT ==================== */
+
+/*============== Step content =================*/
 
 .stepTitle {
     font-family: var(--font-heading);
-    font-size: clamp(1.5rem, 2.2vw, 2.2rem);
+    font-size: 1.5rem;
     font-weight: 400;
     line-height: 1.2;
 
@@ -142,7 +106,8 @@
     color: var(--color-text);
 }
 
-/* ==================== TABLET ==================== */
+
+/*============== Tablet =================*/
 
 @media (max-width: 1024px) {
 
@@ -151,11 +116,15 @@
     }
 
     .sectionHeader {
-        margin-bottom: 50px;
+        margin-bottom: 30px;
+    }
+
+    .steps {
+        gap: var(--spacing-md);
     }
 
     .step {
-        padding: 30px 20px;
+        padding: 20px 10px;
     }
 
     .stepImage {
@@ -167,57 +136,78 @@
     }
 }
 
-/* ==================== MOBILE ==================== */
+
+/*============== Mobile =================*/
 
 @media (max-width: 768px) {
 
     .howItWorks {
-        padding: 70px 6%;
+        padding: 60px 6%;
     }
 
     .sectionHeader {
-        margin-bottom: 40px;
+        margin-bottom: 30px;
+    }
+
+    .eyebrow {
+        font-size: 2rem;
     }
 
     .sectionTitle {
-        font-size: clamp(2.5rem, 9vw, 4rem);
-    }
-
-    .sectionDescription {
-        font-size: 0.9rem;
+        font-size: 4rem;
+        
     }
 
     .steps {
         grid-template-columns: 1fr;
+        gap: var(--spacing-xl);
     }
 
     .step {
-        padding: 35px 20px;
-    }
-
-    .step:not(:last-child)::after {
-        top: auto;
-        bottom: 0;
-        right: 10%;
-
-        width: 80%;
-        height: 1px;
-    }
-
-    .stepNumber {
-        font-size: 4rem;
+        padding: 10px 0;
     }
 
     .stepImage {
-        height: 200px;
-        margin: 15px 0 25px;
+        height: 180px;
+        margin: 0 0 20px;
     }
 
     .stepTitle {
-        font-size: 2rem;
+        font-size: 1.8rem;
+        margin-bottom: 10px;
     }
 
     .stepDescription {
         max-width: 320px;
+    }
+}
+
+
+/*============== Small mobile =================*/
+
+@media (max-width: 480px) {
+
+    .howItWorks {
+        padding: 50px 5%;
+    }
+
+    .eyebrow {
+        font-size: 1.8rem;
+    }
+
+    .sectionTitle {
+        font-size: 2.5rem;
+    }
+
+    .stepImage {
+        height: 150px;
+    }
+
+    .stepTitle {
+        font-size: 1.6rem;
+    }
+
+    .stepDescription {
+        font-size: var(--font-size-sm);
     }
 }

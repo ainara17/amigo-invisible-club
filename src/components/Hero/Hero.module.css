@@ -1,13 +1,19 @@
 /* ==================== HERO ==================== */
 
 .hero {
+    --mouse-x: 0;
+    --mouse-y: 0;
+
     position: relative;
     min-height: 100vh;
     width: 100%;
+
     overflow: hidden;
     isolation: isolate;
+
     background-color: #292019;
 }
+
 
 /* ==================== IMAGE LAYERS ==================== */
 
@@ -24,35 +30,66 @@
     object-position: center;
 
     pointer-events: none;
+
+    transition: transform 0.3s ease-out;
 }
 
-/* Background: Christmas tree and room */
+
+/* ==================== BACKGROUND ==================== */
+
+/* Christmas tree and room */
 
 .background {
     z-index: 0;
 
     filter: blur(4px) brightness(0.8) saturate(0.85);
-    transform: scale(1.02);
+
+    transform:
+        translate3d(
+            calc(var(--mouse-x) * 8px),
+            calc(var(--mouse-y) * 8px),
+            0
+        )
+        scale(1.06);
 }
 
-/* Midground: hands and gift */
+
+/* ==================== MIDGROUND ==================== */
+
+/* Hands and gift */
 
 .midground {
     z-index: 3;
 
     filter: blur(0.5px);
-    transform:  translateY(8rem);
-    
+
+    transform:
+        translate3d(
+            calc(var(--mouse-x) * 16px),
+            calc(8rem + var(--mouse-y) * 16px),
+            0
+        );
 }
 
-/* Foreground: candle, cup and decorations */
+
+/* ==================== FOREGROUND ==================== */
+
+/* Candle, cup and decorations */
 
 .foreground {
     z-index: 4;
 
     filter: blur(2px);
-    transform: scale(1.02);
+
+    transform:
+        translate3d(
+            calc(var(--mouse-x) * 32px),
+            calc(var(--mouse-y) * 32px),
+            0
+        )
+        scale(1.06);
 }
+
 
 /* ==================== BACKGROUND OVERLAY ==================== */
 
@@ -71,11 +108,12 @@
     pointer-events: none;
 }
 
+
 /* ==================== HEADLINE ==================== */
 
 .headline {
     position: absolute;
-    top: 12%;
+    top: 15%;
     left: 0;
 
     width: 100%;
@@ -83,12 +121,12 @@
 
     z-index: 2;
 
-    color: var(--color-background);
+    color: var(--color-surface);
 }
 
 .title {
     font-family: var(--font-heading);
-    font-size: clamp(3rem, 10vw, 12rem);
+    font-size:  9rem;
     font-weight: 400;
 
     line-height: 0.85;
@@ -103,13 +141,14 @@
     white-space: nowrap;
 }
 
+
 /* ==================== EDITORIAL COMPOSITION ==================== */
 
 /* The art of */
 
 .firstLine {
     font-family: var(--font-script);
-    font-size: clamp(2rem, 3.8vw, 4.5rem);
+    font-size: 2.5rem;
     font-weight: 400;
 
     text-transform: none;
@@ -117,61 +156,29 @@
     line-height: 0.8;
 
     text-align: left;
-    padding-left: 32%;
+    padding-left: 2%;
     margin-bottom: -0.15em;
 
     position: relative;
     z-index: 1;
 }
 
+
 /* Christmas */
+
 .secondLine {
-    text-align: right;
+    text-align: left;
     line-height: 0.85;
 }
+
 
 /* Gifting */
 
 .thirdLine {
     text-align: left;
-    padding-left: 18%;
-    z-index: 99;
+    padding-left: 51%;
 }
 
-/* ==================== VINTAGE VIGNETTE ==================== */
-
-.vignette {
-    position: absolute;
-    inset: 0;
-    z-index: 5;
-
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-
-    mask-image: radial-gradient(
-        ellipse at center,
-        transparent 45%,
-        black 100%
-    );
-
-    background-color: rgba(25, 16, 10, 0.25);
-
-    pointer-events: none;
-}
-
-/* ==================== DECORATIVE FRAME ==================== */
-
-.hero::after {
-    content: "";
-
-    position: absolute;
-    inset: 16px;
-    z-index: 7;
-
-    border: 1px solid rgba(248, 243, 231, 0.35);
-
-    pointer-events: none;
-}
 
 /* ==================== ACTIONS ==================== */
 
@@ -194,49 +201,6 @@
     text-align: center;
 }
 
-/* ==================== SLOGAN ==================== */
-
-.slogan {
-    font-family: var(--font-body);
-    font-size: clamp(0.9rem, 1.2vw, 1.3rem);
-    font-weight: 400;
-
-    letter-spacing: 0.08em;
-    line-height: 1.5;
-
-    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
-}
-
-/* ==================== CTA ==================== */
-
-.cta {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    padding: 14px 32px;
-
-    font-family: var(--font-body);
-    font-size: 0.95rem;
-
-    color: var(--color-background);
-    background-color: rgba(25, 16, 10, 0.25);
-
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-
-    border: 1px solid var(--color-background);
-    border-radius: 50px;
-
-    transition:
-        background-color 0.3s ease,
-        color 0.3s ease;
-}
-
-.cta:hover {
-    background-color: var(--color-background);
-    color: var(--color-text);
-}
 
 /* ==================== TABLET ==================== */
 
@@ -251,14 +215,16 @@
     }
 
     .firstLine {
-        font-size: 6vw;
+        font-size: 10vw;
         padding-left: 8%;
     }
 
     .thirdLine {
         padding-left: 12%;
     }
+
 }
+
 
 /* ==================== MOBILE ==================== */
 
@@ -280,12 +246,20 @@
     }
 
     .firstLine {
-        font-size: clamp(2rem, 8vw, 4rem);
+        font-size: 2rem;
         padding-left: 5%;
     }
 
+    .secondLine{
+        font-size: 4rem;
+         margin-top: 4px;
+
+    }
+
     .thirdLine {
-        padding-left: 10%;
+        margin-top: 1rem;
+       
+        font-size: 4rem;
     }
 
     .background {
@@ -297,14 +271,8 @@
         gap: 16px;
     }
 
-    .slogan {
-        font-size: 0.9rem;
-    }
-
-    .hero::after {
-        inset: 8px;
-    }
 }
+
 
 /* ==================== SMALL MOBILE ==================== */
 
@@ -322,12 +290,34 @@
         font-size: 9vw;
     }
 
-    .slogan {
-        font-size: 0.8rem;
+}
+
+
+/* ==================== TOUCH DEVICES ==================== */
+
+@media (pointer: coarse) {
+
+    .hero {
+        --mouse-x: 0 !important;
+        --mouse-y: 0 !important;
     }
 
-    .cta {
-        padding: 12px 24px;
-        font-size: 0.85rem;
+}
+
+
+/* ==================== REDUCED MOTION ==================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .background,
+    .foreground {
+        transform: scale(1.06);
+        transition: none;
     }
+
+    .midground {
+        transform: translateY(8rem);
+        transition: none;
+    }
+
 }
