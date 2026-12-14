@@ -76,7 +76,7 @@
 
 .eyebrow {
     font-family: var(--font-script);
-    font-size: clamp(2rem, 3vw, 3.5rem);
+    font-size: 2rem;
     font-weight: var(--font-weight-regular);
 
     line-height: 1;
@@ -84,7 +84,7 @@
 
 .headerContent h1 {
     font-family: var(--font-heading);
-    font-size: clamp(3rem, 6vw, 6rem);
+    font-size: 3rem;
     font-weight: var(--font-weight-regular);
 
     text-transform: uppercase;
@@ -336,7 +336,7 @@
     }
 
     .headerContent h1 {
-        font-size: clamp(2.5rem, 8vw, 4rem);
+        font-size:2.5rem;
     }
 
     .eyebrow {

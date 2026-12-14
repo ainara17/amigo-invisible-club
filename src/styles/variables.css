@@ -24,7 +24,7 @@
     --font-size-lg: 1.25rem;
     --font-size-xl: 1.5rem;
     --font-size-xxl: 2rem;
-    --font-size-display: clamp(3rem, 7vw, 6rem);
+
 
     /* Font weights */
     --font-weight-regular: 400;

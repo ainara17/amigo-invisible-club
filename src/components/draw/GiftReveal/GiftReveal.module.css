@@ -23,7 +23,7 @@
 
 .recipientName {
     font-family: var(--font-script);
-    font-size: clamp(3rem, 8vw, 6rem);
+    font-size: 3rem;
     color: var(--color-primary-hover);
     overflow-wrap: anywhere;
     margin: 15px 0 30px;
